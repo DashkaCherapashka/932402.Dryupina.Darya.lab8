@@ -149,10 +149,6 @@ recipes (1) ───< ingredients (N)
 
 ## 🚀 Запуск
 
-### Требования
-- Node.js 18+
-- npm
-
 ### Шаги
 
 ```bash
