@@ -1,0 +1,10 @@
+/* минимальный сброс стилей */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body, h1, h2, h3, p, ul, ol, li, form { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+img { max-width: 100%; display: block; }

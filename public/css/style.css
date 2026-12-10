@@ -1,0 +1,340 @@
+/* розовая тема, mobile-first */
+:root {
+  /* палитра */
+  --bg: #fff5f9;
+  --card: #ffffff;
+  --text: #2a1420;
+  --muted: #8a5a72;
+
+  --pink-50:  #fff0f6;
+  --pink-100: #ffd9e8;
+  --pink-200: #ffb8d5;
+  --pink-300: #ff92bd;
+  --pink-400: #ff6aa8;
+  --pink-500: #d54282;
+  --pink-600: #c92a70;
+  --pink-700: #9e1f57;
+
+  --border: #ffd0e2;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 30px rgba(230, 65, 136, 0.12);
+  --shadow-hover: 0 14px 40px rgba(230, 65, 136, 0.22);
+
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: 'Unbounded', 'Manrope', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* шапка с розовой заливкой */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  margin: 0.75rem;
+  background: var(--pink-600);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(146, 60, 97, 0.53);
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+}
+.app-header h1 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+}
+
+/* кнопка в шапке — белая, чтобы читалась на розовом */
+.app-header .btn-primary {
+  background: #ffffff;
+  color: var(--pink-600);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.app-header .btn-primary:hover {
+  background: var(--pink-50);
+  color: var(--pink-700);
+}
+
+/* layout */
+.layout {
+  display: grid;
+  gap: 1rem;
+  padding: 0 0.75rem 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+/* сайдбар */
+.sidebar {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.1rem;
+}
+.sidebar h2 {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pink-700);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.3px;
+}
+
+.filter-form { display: flex; flex-direction: column; gap: 0.55rem; }
+.filter-form label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--pink-700);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* поля ввода */
+input, select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input::placeholder { color: #c79bb0; font-weight: 500; }
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--pink-400);
+  box-shadow: 0 0 0 4px rgba(255, 106, 168, 0.18);
+}
+
+/* кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  transition: transform 0.08s, box-shadow 0.15s, background 0.15s;
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+.btn-primary {
+  background: var(--pink-500);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(230, 65, 136, 0.3);
+}
+.btn-primary:hover {
+  background: var(--pink-600);
+  box-shadow: 0 10px 26px rgba(230, 65, 136, 0.4);
+}
+
+.btn-secondary {
+  background: var(--pink-100);
+  color: var(--pink-700);
+  border: 1.5px solid var(--pink-200);
+}
+.btn-secondary:hover { background: var(--pink-200); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--pink-600);
+  border: 1.5px solid transparent;
+}
+.btn-ghost:hover { background: var(--pink-50); border-color: var(--pink-100); }
+
+.btn-danger {
+  background: #ffe1ea;
+  color: #a3004a;
+  border: 1.5px solid #ffc2d6;
+}
+.btn-danger:hover { background: #ffd0de; }
+
+.btn-small { padding: 0.4rem 0.7rem; font-size: 0.82rem; border-radius: 10px; }
+
+/* статус */
+.status { min-height: 1.2rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+.status.error { color: #b0004b; font-weight: 800; }
+
+/* карточки */
+.recipes-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.recipe-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.18s, box-shadow 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+.recipe-card::before {
+  /* розовая полоска сверху */
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--pink-400);
+}
+.recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.recipe-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--pink-700);
+  line-height: 1.3;
+}
+.recipe-card .meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* бейджи сложности */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.badge.easy   { background: #d7f9e6; color: #0f7a43; }
+.badge.medium { background: #fff0c9; color: #a36b00; }
+.badge.hard   { background: #ffe0ea; color: #a3004a; }
+
+.card-actions { display: flex; gap: 0.5rem; margin-top: auto; flex-wrap: wrap; }
+
+/* пустое состояние */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 2.5rem 1rem;
+  font-size: 1rem;
+  background: #ffffff;
+  border: 2px dashed var(--pink-200);
+  border-radius: var(--radius);
+}
+
+/* модалки */
+.modal {
+  border: none;
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  width: min(92vw, 480px);
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(158, 31, 87, 0.35);
+  animation: pop 0.2s ease-out;
+}
+.modal-wide { width: min(94vw, 640px); }
+.modal::backdrop {
+  background: rgba(61, 31, 51, 0.45);
+  backdrop-filter: blur(4px);
+}
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal h2 {
+  font-family: var(--font-title);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--pink-700);
+  margin-bottom: 0.85rem;
+}
+.modal h3 {
+  font-family: var(--font-title);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--pink-600);
+  margin: 0.75rem 0 0.5rem;
+}
+.modal form { display: flex; flex-direction: column; gap: 0.6rem; }
+.modal label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--pink-700);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.9rem; }
+
+.error { color: #b0004b; font-size: 0.82rem; min-height: 1rem; font-weight: 800; }
+
+/* ингредиенты */
+.ingredients { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.5rem 0 1rem; }
+.ingredients li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--pink-100);
+  border-radius: var(--radius-sm);
+  background: var(--pink-50);
+  font-weight: 600;
+}
+.ingredient-actions { display: flex; gap: 0.3rem; }
+
+.inline-form {
+  display: grid;
+  grid-template-columns: 1fr 100px 80px auto;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.muted { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+
+/* доступность */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* меньше движения для тех, кто просил */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
