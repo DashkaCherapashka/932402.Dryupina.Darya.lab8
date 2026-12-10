@@ -189,7 +189,51 @@ recipes (1) ───< ingredients (N)
 
 ## 8. Реализация интерфейса
 
+<<<<<<< HEAD
 ### 8.1. Главный экран
+=======
+### Шаги
+
+```bash
+# 1. Клонировать репозиторий
+git clone https://github.com/<username>/recipe-app.git
+cd recipe-app
+
+# 2. Установить зависимости
+npm install
+
+# 3. Запустить в режиме разработки (nodemon)
+npm run dev
+
+# Или обычный запуск
+npm start
+```
+
+В консоли появится:
+
+```
+База заполнена тестовыми данными
+SQLite подключена: .../data/recipes.db
+Сервер запущен: http://localhost:3005
+```
+
+Откройте в браузере: **http://localhost:3005**
+
+### Если нужно пересоздать базу
+
+```bash
+rm -f data/recipes.db
+npm start
+```
+
+При первом запуске `data/recipes.db` создастся автоматически, выполнится `schema.sql` и `seed.sql` (10 рецептов, ~60 ингредиентов).
+
+---
+
+## 🖥 Как это работает
+
+### 1. Главный экран
+>>>>>>> 85250a296c3204aaaddec8daf5457786b3caefbe
 
 При загрузке страницы `main.js` вызывает `applyFilters()`, который делает `GET /api/recipes` и рендерит карточки через `renderRecipes()`.
 
