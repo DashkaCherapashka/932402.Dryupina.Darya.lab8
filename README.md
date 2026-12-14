@@ -232,7 +232,6 @@ npm start
 ## 🖥 Как это работает
 
 ### 1. Главный экран
->>>>>>> 85250a296c3204aaaddec8daf5457786b3caefbe
 
 При загрузке страницы `main.js` вызывает `applyFilters()`, который делает `GET /api/recipes` и рендерит карточки через `renderRecipes()`.
 
